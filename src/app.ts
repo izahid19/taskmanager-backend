@@ -18,7 +18,10 @@ export const createApp = () => {
   // CORS configuration
   app.use(
     cors({
-      origin: env.CORS_ORIGIN,
+      origin: [
+        ...env.CORS_ORIGIN.split(',').map((origin) => origin.trim()),
+        'https://taskmanager-frontend-6ku9.vercel.app/',
+      ],
       credentials: true,
       methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
       allowedHeaders: ['Content-Type', 'Authorization'],
